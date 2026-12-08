@@ -56,16 +56,17 @@ The SQL reconciliation engine (`vw_bank_ledger_reconciliation`) classifies every
 Raw Bank & Ledger CSVs
         │
         ▼
-┌───────────────────────────────┐
-│  1. Python ETL (Pandas)       │  • Standardizes mixed date formats & trims reference prefixes
-│  src/clean_recon_data.py      │  • Enforces numeric precision & flags duplicate references
-└───────────────┬───────────────┘
+┌───────────────────────────────────────┐
+│  1. Python ETL (Pandas)               │  • Standardizes mixed date formats & trims reference prefixes
+│  Python/bank_ledger_etl_cleaning.ipynb│  • Enforces numeric precision & flags duplicate references
+└───────────────┬───────────────────────┘
                 │
                 ▼
-┌───────────────────────────────┐
-│  2. MS SQL Server (T-SQL)     │  • FULL OUTER JOIN preserves unmatched breaks on both sides
-│  sql/01_create_recon_view.sql │  • COALESCE bridges missing dates/refs; DATEDIFF tracks lag
-└───────────────┬───────────────┘
+┌────────────────────────────────────────┐
+│  2. MS SQL Server (T-SQL)              │  • FULL OUTER JOIN preserves unmatched breaks on both sides
+│  SQL/01_create_reconciliation_view.sql │  • COALESCE bridges missing dates/refs; DATEDIFF tracks lag
+│     02_reconciliation_summary_check.sql│  
+└───────────────┬────────────────────────┘
                 │
                 ▼
 ┌───────────────────────────────┐
