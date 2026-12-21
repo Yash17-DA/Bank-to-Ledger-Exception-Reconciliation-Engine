@@ -2,7 +2,7 @@
 
 An end-to-end **Capital Markets & Financial Operations Control** project that automates daily bank-to-ledger reconciliation, classifies settlement breaks, quantifies financial exposure, and prioritizes exceptions for operations analysts.
 
-Built using **Python (Pandas)** for defensive ETL data standardization, **MS SQL Server (T-SQL)** for full-outer-join matching and break categorization, and **Microsoft Power BI** & **Google Looker Studio** for executive reporting and exception triage.
+Built using **Python (Pandas)** for defensive ETL data standardization, **MS SQL Server (T-SQL)** for full-outer-join matching and break categorization, and **Microsoft Power BI** & for executive reporting and exception triage.
 
 ---
 
